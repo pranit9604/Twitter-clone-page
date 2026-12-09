@@ -1,70 +1,100 @@
-# Getting Started with Create React App
+<p align="center">
+  <img src="docs/banner.png" alt="Twitter clone – a lightweight micro-blogging feed built with React" width="100%" />
+</p>
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+<h1 align="center">🐦 Twitter Clone Page</h1>
 
-## Available Scripts
+<p align="center">
+  A simple Twitter-style feed built with <b>React</b>. Post short updates, like, retweet, reply and delete – and everything is kept in your browser between visits.
+</p>
 
-In the project directory, you can run:
+<p align="center">
+  <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/Storage-localStorage-1d9bf0" alt="localStorage" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white" alt="CSS3" />
+</p>
 
-### `npm start`
+> A learning project – not affiliated with Twitter / X.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## ✨ Features
 
-### `npm test`
+- ✍️ **Post tweets** – newest posts appear at the top with a timestamp
+- ❤️ **Like** – a like counter on every tweet
+- 🔁 **Retweet** – repost any tweet to the top of the feed
+- 💬 **Reply** – open a reply box under a tweet and add threaded replies
+- 🗑️ **Delete** – remove a tweet from the feed
+- 💾 **Persistent feed** – tweets and replies are saved to `localStorage`, so they survive a page reload
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🛠️ Tech Stack
 
-### `npm run build`
+| Area        | Technology |
+| ----------- | ---------- |
+| Framework   | React 18 (Create React App) |
+| State       | `useState`, `useEffect` with lazy initial state |
+| Persistence | Browser `localStorage` |
+| Styling     | Component-level CSS files |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🧩 Component Overview
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```mermaid
+flowchart TD
+    App["App.js<br/>tweets state + localStorage sync"] --> Header
+    App --> TweetInput["TweetInput<br/>compose a new tweet"]
+    App --> TweetList["TweetList<br/>renders each tweet"]
+    TweetList --> Tweet["Tweet<br/>like · retweet · reply · delete"]
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 📂 Project Structure
 
-### `npm run eject`
+```
+Twitter-clone-page/
+└── src/
+    ├── App.js                 # Holds tweets, saves them to localStorage
+    ├── index.js
+    └── components/
+        ├── Header.js / .css
+        ├── TweetInput.js / .css
+        ├── TweetList.js / .css  # Tweet card with actions and replies
+        ├── Tweet.js
+        └── Reply.js
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 🚀 Getting Started
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+**Prerequisites:** Node.js 18+ and npm.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+# 1. Clone the repository
+git clone https://github.com/pranit9604/Twitter-clone-page.git
+cd Twitter-clone-page
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+# 2. Install dependencies
+npm install
 
-## Learn More
+# 3. Start the app
+npm start
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Open **http://localhost:3000** in your browser.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Available scripts
 
-### Code Splitting
+| Command         | What it does                     |
+| --------------- | -------------------------------- |
+| `npm start`     | Run the app in development mode  |
+| `npm test`      | Run tests in watch mode          |
+| `npm run build` | Build the app for production     |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 🗺️ Roadmap
 
-### Analyzing the Bundle Size
+- [ ] Save like counts along with tweets
+- [ ] User accounts and a shared feed with Firebase
+- [ ] Character limit and image attachments
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 👤 Author
 
-### Making a Progressive Web App
+**Pranit Kakan** – [@pranit9604](https://github.com/pranit9604)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+If you like this project, please give it a ⭐!
